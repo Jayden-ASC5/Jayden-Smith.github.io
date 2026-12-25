@@ -9,7 +9,9 @@ layout: homepage
 
 {% if page.period %}<p><em>{{ page.period }}</em></p>{% endif %}
 
-{% if page.image %}<img src="{{ page.image | relative_url }}" alt="{{ page.title }}">{% endif %}
+{% if page.image and page.video_loop != true %}<img src="{{ page.image | relative_url }}" alt="{{ page.title }}"{% if page.image_width %} style="display:block; margin:0 auto; max-width:min(100%, {{ page.image_width }})"{% endif %}>{% endif %}
+
+{% if page.video %}<video {% if page.video_loop %}autoplay loop muted poster="{{ page.image | relative_url }}" {% endif %}controls preload="metadata" playsinline style="display:block; margin:0 auto; max-width:100%; max-height:80vh"><source src="{{ page.video | relative_url }}"></video>{% endif %}
 
 {{ content }}
 
@@ -19,7 +21,7 @@ layout: homepage
 
 {% if page.links %}
 <p>
-{% for link in page.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% unless forloop.last %} &nbsp;&middot;&nbsp; {% endunless %}{% endfor %}
+{% for link in page.links %}{% if link.url contains '://' %}<a href="{{ link.url }}">{{ link.label }}</a>{% else %}<a href="{{ link.url | relative_url }}">{{ link.label }}</a>{% endif %}{% unless forloop.last %} &nbsp;&middot;&nbsp; {% endunless %}{% endfor %}
 </p>
 {% endif %}
 

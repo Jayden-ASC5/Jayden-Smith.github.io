@@ -1,18 +1,42 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
-    <title>{{ site.title }} | {{site.affiliation}}</title>
-
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ site.description }}">
+
+    {% comment %} Per-page title, description, address and preview image {% endcomment %}
+    {% assign page_path = page.url | replace: 'index.html', '' %}
+    {% if page_path == '/' %}
+      {% assign page_title = site.title | append: ' | ' | append: site.affiliation %}
+    {% elsif page.collection %}
+      {% assign page_title = page.title | append: ' | ' | append: site.title %}
+    {% else %}
+      {% assign page_title = page.title | default: site.title %}
+    {% endif %}
+    {% assign page_description = site.description %}
+    {% if page.summary %}
+      {% comment %} Skip summaries that are still placeholder text {% endcomment %}
+      {% unless page.summary contains 'Add a' or page.summary contains 'add specifics' %}
+        {% assign page_description = page.summary | strip_html | strip_newlines | strip %}
+      {% endunless %}
+    {% endif %}
+    {% assign page_image = page.image | default: site.avatar | remove_first: './' | absolute_url %}
+
+    <title>{{ page_title | escape }}</title>
+    <meta name="description" content="{{ page_description | escape }}">
     {% if site.keywords %}
     <meta name="keywords" content="{{ site.keywords }}">
     {% endif %}
-    {% if site.canonical %}
-    <link rel="canonical" href="{{ site.canonical }}"/>
-    {% endif %}
+    <link rel="canonical" href="{{ page_path | absolute_url }}"/>
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:description" content="{{ page_description | escape }}">
+    <meta property="og:url" content="{{ page_path | absolute_url }}">
+    <meta property="og:image" content="{{ page_image }}">
+    <meta name="twitter:card" content="summary">
 
     <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark | relative_url }}" type="image/png" />
     <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon | relative_url }}" type="image/png" />
@@ -68,8 +92,14 @@
         {% endif %}
 
         {% if site.cv_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.cv_link | relative_url }}">
+        <a style="margin: 0 5px 0 0" href="{{ site.cv_link | relative_url }}" title="CV" aria-label="CV">
           <i class="ai ai-cv" style="font-size:1.3rem;"></i>
+        </a>
+        {% endif %}
+
+        {% if site.resume_link %}
+        <a style="margin: 0 5px 0 0" href="{{ site.resume_link | relative_url }}" title="Resume" aria-label="Resume">
+          <i class="fas fa-file-lines" style="font-size:1.2rem"></i>
         </a>
         {% endif %}
 

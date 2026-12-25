@@ -5,9 +5,7 @@ title: Portfolio | Jayden Smith
 
 # Portfolio
 
-*(Work In Progress)*
-
-A collection of research, internship, club, and personal projects, grouped by category. Use the filters below to jump to a specific group, or click any title to read the full write-up.
+A collection of my research, internship, class and club projects, grouped by category. Use the filters below to jump to a specific group, or click any title to read the full write-up.
 
 <div class="category-filters">
 <a href="#" class="filter-btn active" data-filter="all">All</a>
@@ -30,7 +28,7 @@ A collection of research, internship, club, and personal projects, grouped by ca
 
 *{{ project.period }}*
 
-{% if project.image %}![{{ project.title }}]({{ project.image | relative_url }}){% endif %}
+{% if project.image %}<img src="{{ project.image | relative_url }}" alt="{{ project.title }}"{% if project.image_width %} style="display:block; margin:0 auto; max-width:min(100%, {{ project.image_width }})"{% endif %}>{% endif %}
 
 {{ project.summary }}
 

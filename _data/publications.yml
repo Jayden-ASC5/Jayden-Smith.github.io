@@ -1,7 +1,7 @@
 main:
   - title: "Aerodynamics-Aware Design and Analysis of Controllers for Tailsitter Vehicles"
-    authors: Kristoff Macintosh, Jayden Smith, and Sandipan Mishra
-    conference_short: 2024 IEEE/ASME Transactions on Mechatronics
+    authors: Kristoff McIntosh, Jayden Smith, and Sandipan Mishra
+    conference_short: IEEE/ASME TMECH 2024
     conference: 
     pdf: https://ieeexplore.ieee.org/abstract/document/10557463
     code: 

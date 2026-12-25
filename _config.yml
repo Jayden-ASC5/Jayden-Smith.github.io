@@ -5,20 +5,26 @@
 # to resolve correctly instead of pointing at the bare domain.
 baseurl: /Jayden-Smith.github.io
 title: Jayden Smith
-position: Ph.D. Student
+position: M.Eng. in Mechanical Engineering
 affiliation: Rensselaer Polytechnic Institute
-email: smithj32@rpi.edu
+email: smith.jayden1010@gmail.com
 
 # Search Engine Optimization (SEO)
 # The following information is used to improve the website traffic from search engines, e.g., Google.
-keywords: minimal light
-description: The Minimal Light is a simple and elegant jekyll theme for academic personal homepage.
-canonical: https://randychen233.github.io
+url: https://jayden-asc5.github.io
+keywords: Jayden Smith, robotics, control systems, wire arc additive manufacturing, Rensselaer Polytechnic Institute
+description: Jayden Smith works on robotics, control systems, and wire arc additive manufacturing at Rensselaer Polytechnic Institute.
+
+# Plugins (both are supported by GitHub Pages)
+plugins:
+  - jekyll-remote-theme
+  - jekyll-sitemap
 
 # Links 
 # If you don't need one of them, you may delete the corresponding line.
-google_scholar: https://scholar.google.com/citations?user=FI5V8LUAAAAJ&hl=en&authuser=1
-cv_link: assets/files/Jayden_Smith_Resume.pdf
+google_scholar: https://scholar.google.com/citations?user=FI5V8LUAAAAJ&hl=en
+cv_link: assets/files/Jayden_Smith_CV.pdf
+resume_link: assets/files/Jayden_Smith_Resume.pdf
 github_link: https://github.com/Jayden-ASC5
 linkedin: https://www.linkedin.com/in/jayden-smith/
 
